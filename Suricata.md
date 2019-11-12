@@ -27,3 +27,16 @@ alert http any any -> any any (http_request_line; to_md5; content:"|54 A9 7A 8A 
 
  action:set,isset,toggle, unset, isnotset,noalert
 - flow: dùng để match vơí hướng của gói tin từ clien-server hay từ server-client (to_client, to_server,from_client,from_server, established,not_established,only_stream, no_stream, only_frag, no_frag.)
+
+flow:to_client, established
+flow:to_server, established, only_stream
+flow:to_server, not_established, no_frag
+### 1.5 HHTP Keyword
+1. Content modifiers : đặt sau content
+
+alert http any any -> any any (content:"index.php"; http_uri; sid:1;)
+2. Sticky buffers : được đặt đầu tiên, và các từ khóa theo sau nó áp dụng bộ đệm đó
+
+alert http any any -> any any (http_response_line; content:"403 Forbidden"; sid:1;)
+
+--------------> next suricata 2
